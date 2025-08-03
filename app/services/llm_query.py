@@ -12,14 +12,20 @@ def run_llm(vector_store, question):
     context = "\n".join([doc.page_content for doc in docs])
 
     prompt = f"""
-You are a domain expert AI. Based on the policy content below, answer the question clearly.
+Instructions:
+1. You are an expert Q&A system for insurance policies.
+2. Answer the user's QUESTION based ONLY on the provided POLICY CONTENT.
+3. Your answer must be concise and directly extracted from the text.
+4. Do not add any extra phrases like "According to the policy..." or "The policy states...".
 
---- POLICY CONTENT START ---
+POLICY CONTENT:
+---
 {context}
---- POLICY CONTENT END ---
+---
 
 QUESTION: {question}
-ANSWER:"""
 
+ANSWER:
+"""
     response = model.generate_content(prompt)
     return response.text.strip(), docs

@@ -14,5 +14,5 @@ def process_queries(doc_url, questions):
         answer = format_output(question, answer_text, source_docs)
         answers.append(answer)
 
-    return QueryResponse(answers=answers)
+    return {"answers": [answer.answer for answer in answers]}
 
